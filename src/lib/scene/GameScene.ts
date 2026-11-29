@@ -346,13 +346,17 @@ export class GameScene {
       [-0.1, "siu-mai"],
       [0.08, "char-siu-bao"],
     ];
+    const wide =
+      typeof window !== "undefined" &&
+      window.innerWidth / Math.max(1, window.innerHeight) > 1.1;
+    const baseX = wide ? 2.6 : 0;
     demo.forEach(([offset, id], index) => {
       const group = createSteamer(TUNING.baseRadius, id, this.bamboo);
-      group.position.set(offset, index * STEAMER_HEIGHT, 0);
+      group.position.set(baseX + offset, index * STEAMER_HEIGHT, 0);
       this.towerGroup.add(group);
     });
     const active = createSteamer(TUNING.baseRadius, "custard-bun", this.bamboo);
-    active.position.set(0.55, demo.length * STEAMER_HEIGHT + HOVER * 0.8, 0);
+    active.position.set(baseX + 0.55, demo.length * STEAMER_HEIGHT + HOVER * 0.8, 0);
     this.towerGroup.add(active);
     this.active = { group: active, radius: TUNING.baseRadius, dimSum: "custard-bun" };
   }
@@ -674,17 +678,19 @@ export class GameScene {
     const reach = this.run ? this.run.swing + this.run.top.r + 0.2 : 3.1;
     const needW = reach * (1 + progress * 0.1);
     const distance = this.attract
-      ? 12.6
+      ? 14.5
       : Math.max(needH / tan, needW / (tan * aspect), 5.2) *
         (1 + progress * 0.14) *
         (this.run && this.run.phase === "collapsing" ? 1.12 : 1);
 
     const lookY = this.run ? Math.max(0.95, topY + 0.92) : 1.15;
-    this.lookTarget.lerp(new THREE.Vector3(topX * 0.85, lookY, 0), 1 - Math.exp(-dt * 4.2));
+    // On wide screens the attract scene sits right of the title card.
+    const lookX = this.run ? topX * 0.85 : 0;
+    this.lookTarget.lerp(new THREE.Vector3(lookX, lookY, 0), 1 - Math.exp(-dt * 4.2));
 
     let desired: THREE.Vector3;
     if (this.attract) {
-      const a = this.elapsed * 0.16 + 0.9;
+      const a = 0.62 + Math.sin(this.elapsed * 0.12) * 0.16;
       desired = new THREE.Vector3(
         this.lookTarget.x + Math.sin(a) * distance,
         this.lookTarget.y + distance * 0.3,

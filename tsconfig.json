@@ -34,13 +34,9 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".next-b1/types/**/*.ts",
-    ".next-b2/types/**/*.ts",
-    ".next-b3/types/**/*.ts",
-    ".next-b4/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-run/types/**/*.ts"
+    ".next-push/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

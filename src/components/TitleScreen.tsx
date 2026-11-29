@@ -37,7 +37,7 @@ export default function TitleScreen({
   return (
     <div className="absolute inset-0 z-20 overflow-y-auto">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(20,10,4,0.25),rgba(10,5,2,0.82)_70%,rgba(8,4,2,0.94))]" />
-      <div className="relative flex min-h-full items-center justify-center px-5 py-8">
+      <div className="relative flex min-h-full items-center justify-center px-5 py-8 md:justify-start md:pl-[6vw]">
         <div className="animate-fade-up w-full max-w-[540px]">
           <div className="mb-6 flex items-center gap-3">
             <span className="seal h-11 w-11 text-[13px] leading-[15px] text-center">

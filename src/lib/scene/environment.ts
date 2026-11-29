@@ -267,11 +267,11 @@ function createHarbour(windows: THREE.Texture): { group: THREE.Group; beacons: T
 
   // Water: a dark band with a few glints
   const water = new THREE.Mesh(
-    new THREE.PlaneGeometry(520, 130),
-    new THREE.MeshStandardMaterial({ color: 0x061322, roughness: 0.35, metalness: 0.5 }),
+    new THREE.PlaneGeometry(520, 150),
+    new THREE.MeshBasicMaterial({ color: 0x060f1c }),
   );
   water.rotation.x = -Math.PI / 2;
-  water.position.set(0, 1.2, -120);
+  water.position.set(0, 0.6, -125);
   group.add(water);
 
   // A scatter of near rooftops, so climbing out feels like leaving a building

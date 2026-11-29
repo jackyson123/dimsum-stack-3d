@@ -596,14 +596,21 @@ export class GameScene {
           }
           continue;
         }
-        // damped wobble after landing
+        // damped wobble after landing: small fixed sub-steps keep the spring
+        // stable even when a slow device hands us a long frame.
         picked.squash += (1 - picked.squash) * Math.min(1, dt * 11);
-        picked.tiltVX += -picked.tiltX * 90 * dt;
-        picked.tiltVZ += -picked.tiltZ * 90 * dt;
-        picked.tiltVX *= 1 - dt * 6;
-        picked.tiltVZ *= 1 - dt * 6;
-        picked.tiltX += picked.tiltVX * dt;
-        picked.tiltZ += picked.tiltVZ * dt;
+        const steps = Math.min(6, Math.max(1, Math.ceil(dt / 0.025)));
+        const h = dt / steps;
+        for (let step = 0; step < steps; step += 1) {
+          picked.tiltVX += -picked.tiltX * 110 * h;
+          picked.tiltVZ += -picked.tiltZ * 110 * h;
+          picked.tiltVX *= 1 - h * 7;
+          picked.tiltVZ *= 1 - h * 7;
+          picked.tiltX += picked.tiltVX * h;
+          picked.tiltZ += picked.tiltVZ * h;
+        }
+        picked.tiltX = THREE.MathUtils.clamp(picked.tiltX, -0.085, 0.085);
+        picked.tiltZ = THREE.MathUtils.clamp(picked.tiltZ, -0.085, 0.085);
         const widen = 1 + (1 - picked.squash) * 0.34;
         picked.group.scale.set(widen, picked.squash, widen);
         picked.group.rotation.x = picked.tiltX;

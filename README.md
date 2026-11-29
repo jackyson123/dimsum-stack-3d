@@ -39,6 +39,8 @@
 
 ## 開發 · Development
 
+需要 Node.js 22.12 或以上（Next 15 + Tailwind 4 用 `require(ESM)`）。Node 22.11 就要加 `NODE_OPTIONS=--experimental-require-module` 先跑到 production build。
+
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:3000
